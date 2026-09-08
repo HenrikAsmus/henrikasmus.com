@@ -11,13 +11,13 @@ interface Props {
 const { title, lang, canonicalDE, canonicalEN, breit = false, overview = false } = Astro.props;
 const base = 'https://loadassumptions.xyz';
 const backHref = lang === 'de' ? '/lastannahmen/' : '/en/load-assumptions/';
-const backLabel = lang === 'de' ? 'Übersicht' : 'Overview';
 const homeHref = lang === 'de' ? '/' : '/en/';
 const canonicalUrl = lang === 'de' ? `${base}${canonicalDE}` : `${base}${canonicalEN}`;
 const defaultDescription = lang === 'de'
   ? 'Ethereum als fundamentale digitale Infrastruktur — von Henrik Asmus'
   : 'Ethereum as Fundamental Digital Infrastructure — by Henrik Asmus';
 const description = Astro.props.description ?? defaultDescription;
+const overviewTitle = lang === 'de' ? 'Lastannahmen' : 'Load Assumptions';
 ---
 <!doctype html>
 <html lang={lang}>
@@ -51,7 +51,7 @@ const description = Astro.props.description ?? defaultDescription;
       <div class="kapitel-layout">
         <aside class="kapitel-sidebar">
           <a href={homeHref} class="sidebar-home">Henrik Asmus</a>
-          <a href={backHref} class="sidebar-back">{backLabel}</a>
+          <a href={backHref} class="sidebar-back">← {lang === 'de' ? 'Übersicht' : 'Overview'}</a>
           <div class="sidebar-ctx" id="sidebar-ctx"></div>
           <nav class="sidebar-toc" id="sidebar-toc" aria-label={lang === 'de' ? 'Abschnitte' : 'Sections'}></nav>
           <div class="sidebar-cmd-hint" id="sidebar-cmd-hint" aria-hidden="true">
@@ -60,16 +60,21 @@ const description = Astro.props.description ?? defaultDescription;
         </aside>
 
         <main class="kapitel-main">
-          <header class="header">
-            <div class="header-mobile-left">
-              <a href={backHref} class="kapitel-mobile-back">{backLabel}</a>
-            </div>
+          <!-- Mobile TOC toggle (< 900px) -->
+          <button class="kap-toc-toggle" id="kap-toc-toggle" aria-expanded="false">
+            {lang === 'de' ? 'Abschnitte' : 'Sections'}
+          </button>
+          <nav class="kap-mobile-toc" id="kap-mobile-toc" aria-label={lang === 'de' ? 'Abschnitte' : 'Sections'}></nav>
+
+          <div class="kap-topbar">
+            <slot name="breadcrumb" />
             <nav class="lang-switcher" aria-label="Sprache / Language">
               <a href={canonicalDE} class={lang === 'de' ? 'active' : ''} aria-label="Deutsch" onclick="document.cookie='lang=de;path=/;max-age=31536000;SameSite=Lax'">DE</a>
               <span class="slash" aria-hidden="true">/</span>
               <a href={canonicalEN} class={lang === 'en' ? 'active' : ''} aria-label="English" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax'">EN</a>
             </nav>
-          </header>
+          </div>
+
           <slot />
         </main>
       </div>
@@ -90,15 +95,24 @@ const description = Astro.props.description ?? defaultDescription;
         </div>
       </div>
     </Fragment>
-  ) : (
-    <main class={overview ? 'overview-column' : 'column'}>
-      <header class="header">
+  ) : overview ? (
+    <main class="ov-page">
+      <header class="ov-header">
+        <div class="ov-header-left">
+          <a href={homeHref} class="ov-wordmark">Henrik Asmus</a>
+          <span class="ov-header-slash" aria-hidden="true">/</span>
+          <span class="ov-header-crumb">{overviewTitle}</span>
+        </div>
         <nav class="lang-switcher" aria-label="Sprache / Language">
-          <a href={canonicalDE} class={lang === 'de' ? 'active' : ''} aria-label="Deutsch">DE</a>
+          <a href={canonicalDE} class={lang === 'de' ? 'active' : ''} aria-label="Deutsch" onclick="document.cookie='lang=de;path=/;max-age=31536000;SameSite=Lax'">DE</a>
           <span class="slash" aria-hidden="true">/</span>
-          <a href={canonicalEN} class={lang === 'en' ? 'active' : ''} aria-label="English">EN</a>
+          <a href={canonicalEN} class={lang === 'en' ? 'active' : ''} aria-label="English" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax'">EN</a>
         </nav>
       </header>
+      <slot />
+    </main>
+  ) : (
+    <main class="column">
       <slot />
     </main>
   )}
@@ -118,12 +132,13 @@ const description = Astro.props.description ?? defaultDescription;
         /* ── Sidebar chapter context ── */
         var ctx = document.getElementById('sidebar-ctx');
         if (ctx) {
-          var nr = document.querySelector('.kapitel-nr');
+          var nr = document.querySelector('.kap-nr-playfair');
+          var nrLabel = document.querySelector('.kap-header-label');
           var ttl = document.querySelector('.kapitel-titel');
-          if (nr) {
+          if (nrLabel) {
             var nrEl = document.createElement('span');
             nrEl.className = 'sidebar-ctx-nr';
-            nrEl.textContent = nr.textContent;
+            nrEl.textContent = nrLabel.textContent;
             ctx.appendChild(nrEl);
           }
           if (ttl) {
@@ -134,29 +149,46 @@ const description = Astro.props.description ?? defaultDescription;
           }
         }
 
-        /* ── Sidebar TOC ── */
+        /* ── Sidebar TOC + Mobile TOC ── */
         var toc = document.getElementById('sidebar-toc');
+        var mobileToc = document.getElementById('kap-mobile-toc');
         if (toc) {
           var headings = Array.from(document.querySelectorAll('.kapitel-body h2'));
           headings.forEach(function (h, i) {
             if (!h.id) h.id = 'h' + i;
-            var a = document.createElement('a');
-            a.href = '#' + h.id;
-            a.textContent = h.textContent;
-            toc.appendChild(a);
+
+            function makeLink() {
+              var a = document.createElement('a');
+              a.href = '#' + h.id;
+              a.textContent = h.textContent;
+              return a;
+            }
+
+            toc.appendChild(makeLink());
+            if (mobileToc) mobileToc.appendChild(makeLink());
           });
 
-          var links = toc.querySelectorAll('a');
+          /* Active section via IntersectionObserver */
+          var tocLinks = toc.querySelectorAll('a');
           var obs = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
               if (e.isIntersecting) {
-                links.forEach(function (l) { l.classList.remove('toc-active'); });
+                tocLinks.forEach(function (l) { l.classList.remove('toc-active'); });
                 var active = toc.querySelector('a[href="#' + e.target.id + '"]');
                 if (active) active.classList.add('toc-active');
               }
             });
           }, { rootMargin: '-5% 0px -82% 0px' });
           headings.forEach(function (h) { obs.observe(h); });
+        }
+
+        /* ── Mobile TOC toggle ── */
+        var toggleBtn = document.getElementById('kap-toc-toggle');
+        if (toggleBtn && mobileToc) {
+          toggleBtn.addEventListener('click', function () {
+            var open = mobileToc.classList.toggle('open');
+            toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
         }
 
         /* ── Command palette ── */
@@ -232,3 +264,65 @@ const description = Astro.props.description ?? defaultDescription;
   )}
 </body>
 </html>
+
+<style>
+  /* ── Overview page ────────────────────────────────────── */
+  .ov-page {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 40px 120px;
+  }
+
+  .ov-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    margin-bottom: 56px;
+    font-size: 13px;
+    letter-spacing: -0.005em;
+  }
+
+  .ov-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ov-wordmark {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    color: var(--c-text);
+    text-decoration: none;
+  }
+
+  .ov-header-slash {
+    color: var(--c-faint-light);
+    font-size: 13px;
+  }
+
+  .ov-header-crumb {
+    font-size: 13px;
+    color: var(--c-meta);
+    letter-spacing: -0.005em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ov-wordmark { transition: color 120ms; }
+  }
+  .ov-wordmark:hover { color: var(--c-accent); }
+
+  /* ── Generic column (non-breit, non-overview) ─────────── */
+  .column {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 96px 24px 140px;
+  }
+
+  @media (max-width: 639px) {
+    .ov-page { padding: 0 20px 80px; }
+  }
+</style>

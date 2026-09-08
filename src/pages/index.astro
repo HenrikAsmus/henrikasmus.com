@@ -27,23 +27,29 @@ export const prerender = false;
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* ── Sticky site bar ── */
-    .site-bar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 40px;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
+    /* ── Container ── */
+    .hw {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 56px 24px 88px;
+      font-family: 'Geist', Inter, system-ui, sans-serif;
+      color: var(--c-text);
     }
-    .site-bar.scrolled { border-bottom-color: var(--c-divider); }
-    @media (max-width: 639px) { .site-bar { padding: 13px 20px; } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes fi { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      .s1 { animation: fi 480ms 0ms ease both; }
+      .s2 { animation: fi 480ms 120ms ease both; }
+      .s3 { animation: fi 480ms 240ms ease both; }
+      .s4 { animation: fi 480ms 360ms ease both; }
+    }
+
+    /* ── Top nav: lang-flip ── */
+    .start-nav {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 56px;
+    }
 
     /* ── Flag toggle ── */
     .lang-flip {
@@ -58,9 +64,12 @@ export const prerender = false;
       text-decoration: none;
       cursor: pointer;
       flex-shrink: 0;
-      transition: border-color 0.15s;
     }
-    .lang-flip:hover { border-color: var(--c-sub); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lang-flip { transition: border-color 120ms; }
+    }
+    .lang-flip:hover { border-color: var(--c-muted); }
 
     .lf-bg {
       position: absolute;
@@ -91,7 +100,6 @@ export const prerender = false;
       justify-content: center;
       pointer-events: none;
       user-select: none;
-      transition: left 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
     .lf-flag {
       display: block;
@@ -100,196 +108,325 @@ export const prerender = false;
       border-radius: 2px;
     }
 
-    /* ── Main layout ── */
-    .hw {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 88px 40px 160px;
-      font-family: 'Geist', Inter, system-ui, sans-serif;
-      color: var(--c-text);
-    }
-    @media (max-width: 639px) { .hw { padding: 64px 20px 120px; } }
-
-    @media (prefers-reduced-motion: no-preference) {
-      @keyframes fi { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-      .s1 { animation: fi 480ms 0ms ease both; }
-      .s2 { animation: fi 480ms 90ms ease both; }
-      .s3 { animation: fi 480ms 200ms ease both; }
-      .s4 { animation: fi 480ms 310ms ease both; }
+    /* ── Two-column grid ── */
+    .start-grid {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 0 56px;
     }
 
-    /* ── Hero ── */
-    .hero { margin-bottom: 96px; }
+    .start-label-col { /* left 132px column */ }
 
+    /* ── Wortmarke ── */
     .name {
       font-family: 'Pinyon Script', cursive;
-      font-size: 96px;
+      font-size: 82px;
       font-weight: 400;
       line-height: 1.0;
       letter-spacing: 0.01em;
       color: var(--c-text);
     }
-    @media (max-width: 639px) { .name { font-size: 64px; } }
+    @media (max-width: 639px) { .name { font-size: 48px; } }
 
     .tagline {
-      margin-top: 18px;
-      font-size: 14.5px;
-      letter-spacing: -0.006em;
-      line-height: 1.55;
+      margin-top: 16px;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: -0.008em;
+      line-height: 1.6;
       color: var(--c-sub);
     }
 
-    /* ── Section label ── */
-    .sec-label {
-      font-size: 9.5px;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--c-meta);
-      margin-bottom: 36px;
-      display: block;
-    }
-
-    /* ── Work entry ── */
-    .werk-section { margin-bottom: 96px; }
-
-    .werk-entry {
+    /* ── Section divider ── */
+    .start-divider {
+      border: none;
       border-top: 1px solid var(--c-divider);
-      padding-top: 36px;
+      margin: 96px 0 0;
     }
 
-    .werk-num {
-      font-size: 10px;
-      letter-spacing: 0.07em;
-      color: var(--c-meta);
-      padding-top: 5px;
+    /* ── Werk-Block ── */
+    .werk-label {
+      padding-top: 4px;
     }
 
-    .wt1, .wt2 {
+    .werk-ziffer {
       display: block;
-      font-size: 26px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--c-faint);
+    }
+
+    .werk-rubrik {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--c-meta);
+    }
+
+    .wt1 {
+      display: block;
+      font-size: 34px;
       font-weight: 500;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.032em;
       line-height: 1.18;
+      color: var(--c-text);
+      text-decoration: none;
     }
-    .werk-body { position: relative; cursor: pointer; }
-    .wt1 { color: var(--c-text); text-decoration: none; }
-    .wt1::after { content: ''; position: absolute; inset: 0; }
-    .werk-body:hover .wt1 { text-decoration: underline; text-underline-offset: 3px; }
-    .werk-pdfs { position: relative; z-index: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .wt1 { transition: color 120ms; }
+    }
+    .wt1:hover { color: var(--c-accent); }
+
     .wt2 {
-      background: linear-gradient(90deg, #5F666C, #6F767C, #5F666C);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      display: block;
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: -0.032em;
+      line-height: 1.18;
+      color: var(--c-muted);
     }
-    @media (max-width: 639px) { .wt1, .wt2 { font-size: 20px; } }
+
+    @media (max-width: 639px) {
+      .wt1, .wt2 { font-size: 24px; }
+    }
 
     .werk-meta {
       margin-top: 14px;
-      font-size: 12px;
-      letter-spacing: 0.003em;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: -0.005em;
       color: var(--c-meta);
     }
 
     .werk-desc {
       margin-top: 16px;
-      font-size: 14px;
-      letter-spacing: -0.005em;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: -0.007em;
       line-height: 1.72;
-      color: var(--c-body);
-      max-width: 540px;
+      color: var(--c-sub);
+      max-width: 600px;
     }
 
-    .werk-actions {
+    /* ── Link row ── */
+    .link-reihe {
       margin-top: 24px;
       display: flex;
-      align-items: baseline;
       flex-wrap: wrap;
-      gap: 6px 28px;
-      position: relative;
-      z-index: 1;
+      gap: 6px 24px;
+      align-items: baseline;
     }
 
-    .werk-read {
-      font-size: 13px;
-      letter-spacing: -0.004em;
+    .link-primaer {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: -0.008em;
       color: var(--c-text);
-      text-decoration: none;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
     }
-    .werk-read:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .link-primaer { transition: color 120ms, text-decoration-color 120ms; }
+    }
+    .link-primaer:hover { color: var(--c-accent); text-decoration-color: var(--c-accent); }
 
-    .werk-pdfs { display: flex; gap: 16px; flex-wrap: wrap; }
-    .werk-pdf-a {
-      font-size: 12px;
-      letter-spacing: -0.002em;
-      color: var(--c-meta);
+    .link-pdf {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: -0.008em;
+      color: var(--c-pdf);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .link-pdf { transition: color 120ms, text-decoration-color 120ms; }
+    }
+    .link-pdf:hover { color: var(--c-text); text-decoration-color: var(--c-text); }
+
+    /* ── Teile-Raster ── */
+    .teile-raster {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-top: 1px solid var(--c-divider);
+    }
+
+    .teil-zelle {
+      padding: 16px 20px 16px 0;
       text-decoration: none;
     }
-    .werk-pdf-a:hover { color: var(--c-sub); }
+    .teil-zelle + .teil-zelle {
+      border-left: 1px solid var(--c-divider);
+      padding-left: 20px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .teil-zelle { transition: color 120ms; }
+    }
+    .teil-zelle:hover .teil-name { color: var(--c-accent); }
+
+    .teil-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--c-meta);
+      margin-bottom: 6px;
+    }
+
+    .teil-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      color: var(--c-text);
+      margin-bottom: 4px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .teil-name { transition: color 120ms; }
+    }
+
+    .teil-desc {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: -0.004em;
+      line-height: 1.5;
+      color: var(--c-sub);
+    }
 
     /* ── Kontakt ── */
-    .contact-section {
-      border-top: 1px solid var(--c-divider);
-      padding-top: 36px;
+    .kontakt-label-col { padding-top: 2px; }
+
+    .kontakt-label {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--c-meta);
     }
 
     .contact-email {
-      display: inline-block;
-      margin-top: 14px;
       font-size: 14px;
+      font-weight: 400;
       letter-spacing: -0.006em;
       color: var(--c-text);
-      text-decoration: none;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
     }
-    .contact-email:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .contact-email { transition: color 120ms, text-decoration-color 120ms; }
+    }
+    .contact-email:hover { color: var(--c-accent); text-decoration-color: var(--c-accent); }
+
+    /* ── Responsive ── */
+    @media (max-width: 700px) {
+      .start-grid {
+        grid-template-columns: 1fr;
+      }
+      .start-label-col {
+        display: none;
+      }
+      .teile-raster {
+        grid-template-columns: 1fr;
+      }
+      .teil-zelle + .teil-zelle {
+        border-left: none;
+        border-top: 1px solid var(--c-divider);
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .hw { padding: 40px 20px 80px; }
+      .start-nav { margin-bottom: 40px; }
+    }
   </style>
 </head>
 <body>
 
-<div class="site-bar" id="site-bar">
-  <a href="/en/" class="lang-flip" aria-label="Zu Englisch wechseln" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax'">
-    <img src="/flags/de.svg" class="lf-bg lf-bg-de" width="18" height="12" alt="" aria-hidden="true" />
-    <img src="/flags/gb.svg" class="lf-bg lf-bg-en" width="18" height="12" alt="" aria-hidden="true" />
-    <span class="lf-knob" aria-hidden="true">
-      <img src="/flags/de.svg" class="lf-flag" width="19" height="13" alt="Deutsch" />
-    </span>
-  </a>
-</div>
-
 <div class="hw">
-  <div class="hero s1">
-    <h1 class="name">Henrik Asmus</h1>
-    <p class="tagline">Student des Wirtschaftsingenieurwesens.<br>Forschung an Technologie, Infrastruktur und Kapital.</p>
+  <!-- 1. Sprachumschalter -->
+  <div class="start-nav s1">
+    <a href="/en/" class="lang-flip" aria-label="Zu Englisch wechseln" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax'">
+      <img src="/flags/de.svg" class="lf-bg lf-bg-de" width="18" height="12" alt="" aria-hidden="true" />
+      <img src="/flags/gb.svg" class="lf-bg lf-bg-en" width="18" height="12" alt="" aria-hidden="true" />
+      <span class="lf-knob" aria-hidden="true">
+        <img src="/flags/de.svg" class="lf-flag" width="19" height="13" alt="Deutsch" />
+      </span>
+    </a>
   </div>
 
-  <section class="werk-section s3" aria-label="Arbeiten">
-    <div class="werk-entry">
-      <div class="werk-body">
-        <a href="/lastannahmen/" class="wt1">Lastannahmen</a>
-        <span class="wt2">Ethereum als fundamentale digitale Infrastruktur</span>
-        <p class="werk-meta">Eigenverlag · Juli 2026 · 324 Seiten</p>
-        <p class="werk-desc">Die Arbeit prüft Ethereum an zwölf Kriterien für fundamentale Infrastruktur, in zwei Zuständen: im heutigen, Stand März 2026, und in dem, der sich bei vollständig umgesetzter Roadmap ergäbe. Geschrieben für Entscheider in Unternehmen, Kapitalgeber, technische Architekten und Politik.</p>
-        <div class="werk-actions">
-          <a href="/lastannahmen/" class="werk-read">Online lesen</a>
-          <div class="werk-pdfs">
-            <a href="/pdf/Lastannahmen.pdf" class="werk-pdf-a">PDF Deutsch</a>
-            <a href="/pdf/Load-Assumptions.pdf" class="werk-pdf-a">PDF English</a>
-          </div>
-        </div>
+  <!-- 2. Wortmarke + Beischrift -->
+  <div class="start-grid s2">
+    <div class="start-label-col"></div>
+    <div>
+      <h1 class="name">Henrik Asmus</h1>
+      <p class="tagline">Student des Wirtschaftsingenieurwesens.<br>Forschung an Technologie, Infrastruktur und Kapital.</p>
+    </div>
+  </div>
+
+  <!-- 3. Trennlinie -->
+  <hr class="start-divider s3" />
+
+  <!-- 4. Werk-Block im Grid -->
+  <div class="start-grid s3" style="margin-top: 40px;">
+    <div class="start-label-col werk-label">
+      <span class="werk-ziffer">01</span>
+      <span class="werk-rubrik">Arbeit</span>
+    </div>
+    <div>
+      <a href="/lastannahmen/" class="wt1">Lastannahmen</a>
+      <span class="wt2">Ethereum als fundamentale digitale Infrastruktur</span>
+      <p class="werk-meta">Eigenverlag · Juli 2026 · 324 Seiten</p>
+      <p class="werk-desc">Die Arbeit prüft Ethereum an zwölf Kriterien für fundamentale Infrastruktur, in zwei Zuständen: im heutigen, Stand März 2026, und in dem, der sich bei vollständig umgesetzter Roadmap ergäbe. Geschrieben für Entscheider in Unternehmen, Kapitalgeber, technische Architekten und Politik.</p>
+
+      <div class="link-reihe">
+        <a href="/lastannahmen/" class="link-primaer">Online lesen →</a>
+        <a href="/pdf/Lastannahmen.pdf" class="link-pdf">PDF Deutsch</a>
+        <a href="/pdf/Load-Assumptions.pdf" class="link-pdf">PDF English</a>
+      </div>
+
+      <!-- Teile-Raster -->
+      <div class="teile-raster">
+        <a href="/lastannahmen/#rahmen" class="teil-zelle">
+          <span class="teil-label">Kapitel 0–3</span>
+          <span class="teil-name">Rahmen</span>
+          <span class="teil-desc">Frage, Kriterien, Vergleichsinfrastrukturen</span>
+        </a>
+        <a href="/lastannahmen/#bewertung" class="teil-zelle">
+          <span class="teil-label">Kapitel 4–6</span>
+          <span class="teil-name">Bewertung</span>
+          <span class="teil-desc">Istzustand, Zielzustand, Urteil</span>
+        </a>
+        <a href="/lastannahmen/#folgen" class="teil-zelle">
+          <span class="teil-label">Kapitel 7</span>
+          <span class="teil-name">Folgen</span>
+          <span class="teil-desc">Was daraus für Entscheider folgt</span>
+        </a>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="contact-section s4" id="kontakt" aria-label="Kontakt">
-    <a href="mailto:HenrikAsmus@proton.me" class="contact-email">HenrikAsmus@proton.me</a>
-  </section>
+  <!-- 5. Trennlinie + Kontakt -->
+  <hr class="start-divider s4" style="margin-top: 96px;" />
+
+  <div class="start-grid s4" style="margin-top: 32px;">
+    <div class="start-label-col kontakt-label-col">
+      <span class="kontakt-label">Kontakt</span>
+    </div>
+    <div>
+      <a href="mailto:HenrikAsmus@proton.me" class="contact-email">HenrikAsmus@proton.me</a>
+    </div>
+  </div>
 </div>
 
-<script is:inline>
-  window.addEventListener('scroll', function () {
-    var bar = document.getElementById('site-bar');
-    if (bar) bar.classList.toggle('scrolled', window.scrollY > 16);
-  }, { passive: true });
-</script>
 </body>
 </html>

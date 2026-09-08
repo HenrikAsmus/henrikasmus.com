@@ -10,6 +10,16 @@ const kapitel = alle
     ...e,
     slug: e.id.replace(/^en\/\d+-/, '').replace(/\.md$/, ''),
   }));
+
+const framework   = kapitel.filter(k => k.data.nummer <= 3);
+const assessment  = kapitel.filter(k => k.data.nummer >= 4 && k.data.nummer <= 6);
+const implications = kapitel.filter(k => k.data.nummer >= 7);
+
+const ersteSlug = kapitel[0]?.slug ?? 'preface';
+
+function padNr(n: number) {
+  return String(n).padStart(2, '0');
+}
 ---
 <Layout
   title="Load Assumptions"
@@ -18,68 +28,265 @@ const kapitel = alle
   canonicalEN="/en/load-assumptions/"
   overview
 >
-  <div class="werk-block">
-    <span class="werk-titel-1">Load Assumptions</span>
-    <span class="werk-titel-2">Ethereum as Fundamental Digital Infrastructure</span>
-    <p class="meta">Self-published · July 2026 · 302 pages</p>
+  <!-- Title block -->
+  <div class="ov-title-block">
+    <div class="ov-title-left">
+      <span class="ov-wt1">Load Assumptions</span>
+      <span class="ov-wt2">Ethereum as Fundamental Digital Infrastructure</span>
+    </div>
+    <div class="ov-entry-rail">
+      <a href={`/en/load-assumptions/${ersteSlug}/`} class="ov-entry-btn">Read Chapter 0 →</a>
+      <div class="ov-pdf-links">
+        <a href="/pdf/Lastannahmen.pdf" class="ov-pdf-a">PDF German</a>
+        <a href="/pdf/Load-Assumptions.pdf" class="ov-pdf-a">PDF English</a>
+      </div>
+      <p class="ov-entry-hint">Eight chapters, in three parts. Each part answers a question the next one presupposes.</p>
+    </div>
   </div>
 
-  <div class="tab-bar" role="tablist">
-    <button class="tab-btn tab-active" role="tab" data-tab="kapitel">Chapter overview</button>
-    <button class="tab-btn" role="tab" data-tab="pdf-de">PDF German</button>
-    <button class="tab-btn" role="tab" data-tab="pdf-en">PDF English</button>
-  </div>
-
-  <div class="tab-panel tab-active" id="tab-kapitel">
-    <nav class="verzeichnis verzeichnis-grid" aria-label="Chapter overview">
-      {kapitel.map(k => (
-        <a href={`/en/load-assumptions/${k.slug}/`} class="verzeichnis-eintrag">
-          <span class="verzeichnis-label">
-            {k.data.nummer === 0 ? 'Preface' : `Chapter ${k.data.nummer}`}
-          </span>
-          <span class="verzeichnis-name">{k.data.titel}</span>
-          <p class="verzeichnis-befund">{k.data.befund}</p>
+  <!-- Part I: Framework -->
+  <section class="ov-teil" id="framework">
+    <div class="ov-teil-head">
+      <span class="ov-teil-titel">Framework</span>
+      <span class="ov-teil-meta">Chapters 0–3</span>
+    </div>
+    <div class="ov-kapitel-grid">
+      {framework.map(k => (
+        <a href={`/en/load-assumptions/${k.slug}/`} class="ov-kapitel-row">
+          <span class="ov-kap-playfair">{padNr(k.data.nummer)}</span>
+          <div class="ov-kap-info">
+            <span class="ov-kap-label">
+              {k.data.nummer === 0 ? 'Preface' : `Chapter ${k.data.nummer}`}
+            </span>
+            <span class="ov-kap-titel">{k.data.titel}</span>
+            <p class="ov-kap-teaser">{k.data.befund}</p>
+          </div>
         </a>
       ))}
-    </nav>
-  </div>
-
-  <div class="tab-panel" id="tab-pdf-de">
-    <div class="pdf-dl-cards">
-      <a href="/pdf/Lastannahmen.pdf" class="pdf-dl-card">
-        <span class="pdf-dl-lang">Deutsch</span>
-        <span class="pdf-dl-name">Lastannahmen.pdf</span>
-        <span class="pdf-dl-meta">324 Seiten · 1.1 MB</span>
-      </a>
     </div>
-  </div>
+  </section>
 
-  <div class="tab-panel" id="tab-pdf-en">
-    <div class="pdf-dl-cards">
-      <a href="/pdf/Load-Assumptions.pdf" class="pdf-dl-card">
-        <span class="pdf-dl-lang">English</span>
-        <span class="pdf-dl-name">Load-Assumptions.pdf</span>
-        <span class="pdf-dl-meta">302 pages · 1.0 MB</span>
-      </a>
+  <!-- Part II: Assessment -->
+  <section class="ov-teil" id="assessment">
+    <div class="ov-teil-head">
+      <span class="ov-teil-titel">Assessment</span>
+      <span class="ov-teil-meta">Chapters 4–6</span>
     </div>
-  </div>
+    <div class="ov-kapitel-grid">
+      {assessment.map(k => (
+        <a href={`/en/load-assumptions/${k.slug}/`} class="ov-kapitel-row">
+          <span class="ov-kap-playfair">{padNr(k.data.nummer)}</span>
+          <div class="ov-kap-info">
+            <span class="ov-kap-label">Chapter {k.data.nummer}</span>
+            <span class="ov-kap-titel">{k.data.titel}</span>
+            <p class="ov-kap-teaser">{k.data.befund}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
 
-  <p class="back-link"><a href="/en/">← Henrik Asmus</a></p>
-
-  <script is:inline>
-    (function () {
-      var btns = document.querySelectorAll('.tab-btn');
-      var panels = document.querySelectorAll('.tab-panel');
-      btns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var id = btn.dataset.tab;
-          btns.forEach(function (b) { b.classList.remove('tab-active'); });
-          panels.forEach(function (p) { p.classList.remove('tab-active'); });
-          btn.classList.add('tab-active');
-          var panel = document.getElementById('tab-' + id);
-          if (panel) panel.classList.add('tab-active');
-        });
-      });
-    })();
-  </script>
+  <!-- Part III: Implications -->
+  <section class="ov-teil" id="implications">
+    <div class="ov-teil-head">
+      <span class="ov-teil-titel">Implications</span>
+      <span class="ov-teil-meta">Chapter 7</span>
+    </div>
+    <div class="ov-kapitel-grid">
+      {implications.map(k => (
+        <a href={`/en/load-assumptions/${k.slug}/`} class="ov-kapitel-row">
+          <span class="ov-kap-playfair">{padNr(k.data.nummer)}</span>
+          <div class="ov-kap-info">
+            <span class="ov-kap-label">Chapter {k.data.nummer}</span>
+            <span class="ov-kap-titel">{k.data.titel}</span>
+            <p class="ov-kap-teaser">{k.data.befund}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .ov-title-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 64px;
+    margin-bottom: 72px;
+    align-items: start;
+  }
+
+  .ov-wt1 {
+    display: block;
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: -0.034em;
+    line-height: 1.14;
+    color: var(--c-text);
+  }
+
+  .ov-wt2 {
+    display: block;
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: -0.034em;
+    line-height: 1.14;
+    color: var(--c-muted);
+  }
+
+  .ov-entry-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 6px;
+  }
+
+  .ov-entry-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--c-text);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    padding: 14px 18px;
+    border-radius: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ov-entry-btn { transition: background 120ms; }
+  }
+  .ov-entry-btn:hover { background: var(--c-accent); }
+
+  .ov-pdf-links {
+    display: flex;
+    gap: 16px;
+  }
+
+  .ov-pdf-a {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: var(--c-pdf);
+    text-decoration: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ov-pdf-a { transition: color 120ms; }
+  }
+  .ov-pdf-a:hover { color: var(--c-text); }
+
+  .ov-entry-hint {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.006em;
+    line-height: 1.7;
+    color: var(--c-muted);
+  }
+
+  .ov-teil {
+    margin-top: 56px;
+  }
+
+  .ov-teil-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    border-top: 2px solid var(--c-text);
+    padding-top: 14px;
+  }
+
+  .ov-teil-titel {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.014em;
+    color: var(--c-text);
+  }
+
+  .ov-teil-meta {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: var(--c-meta);
+  }
+
+  .ov-kapitel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 64px;
+    row-gap: 0;
+  }
+
+  .ov-kapitel-row {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 0 16px;
+    align-items: start;
+    padding: 20px 16px 22px 0;
+    border-bottom: 1px solid var(--c-divider);
+    text-decoration: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ov-kapitel-row { transition: background 120ms; }
+  }
+  .ov-kapitel-row:hover { background: var(--c-row-hover); }
+
+  .ov-kap-playfair {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--c-faint);
+    padding-top: 4px;
+  }
+
+  .ov-kap-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ov-kap-label {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--c-meta);
+  }
+
+  .ov-kap-titel {
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    line-height: 1.3;
+    color: var(--c-text);
+  }
+
+  .ov-kap-teaser {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.006em;
+    line-height: 1.7;
+    color: var(--c-sub);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 900px) {
+    .ov-title-block {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .ov-kapitel-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .ov-wt1, .ov-wt2 { font-size: 28px; }
+  }
+</style>
