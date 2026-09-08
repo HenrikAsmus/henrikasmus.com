@@ -48,7 +48,6 @@ function padNr(n: number) {
   <section class="ov-teil" id="rahmen">
     <div class="ov-teil-head">
       <span class="ov-teil-titel">Rahmen</span>
-      <span class="ov-teil-meta">Kapitel 0–3</span>
     </div>
     <div class="ov-kapitel-grid">
       {rahmen.map(k => (
@@ -70,7 +69,6 @@ function padNr(n: number) {
   <section class="ov-teil" id="bewertung">
     <div class="ov-teil-head">
       <span class="ov-teil-titel">Bewertung</span>
-      <span class="ov-teil-meta">Kapitel 4–6</span>
     </div>
     <div class="ov-kapitel-grid">
       {bewertung.map(k => (
@@ -90,7 +88,6 @@ function padNr(n: number) {
   <section class="ov-teil" id="folgen">
     <div class="ov-teil-head">
       <span class="ov-teil-titel">Folgen</span>
-      <span class="ov-teil-meta">Kapitel 7</span>
     </div>
     <div class="ov-kapitel-grid">
       {folgen.map(k => (
@@ -197,7 +194,7 @@ function padNr(n: number) {
     display: flex;
     align-items: baseline;
     gap: 16px;
-    border-top: 2px solid var(--c-text);
+    border-top: 1px solid var(--c-muted);
     padding-top: 14px;
     margin-bottom: 0;
   }

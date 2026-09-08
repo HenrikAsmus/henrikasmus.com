@@ -73,12 +73,9 @@ const chaptersJson = JSON.stringify(
     <span>{kapitelLabel}</span>
   </nav>
 
-  <div class="kap-header">
+  <div class="kap-header" data-label={kapitelLabel}>
     <span class="kap-nr-playfair" aria-hidden="true">{nrPadded}</span>
-    <h1 class="kapitel-titel">
-      <span class="kap-header-label" style="display:none">{kapitelLabel}</span>
-      {entry.data.titel}
-    </h1>
+    <h1 class="kapitel-titel">{entry.data.titel}</h1>
   </div>
 
   <div class="kapitel-body">

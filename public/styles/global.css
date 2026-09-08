@@ -276,8 +276,15 @@ html {
 /* ── Kapitel main ─────────────────────────────────────────── */
 
 .kapitel-main {
-  padding: 44px 96px 72px 64px;
+  padding: 0 48px;
   min-width: 0;
+}
+
+/* Zentrierter Lesebereich */
+.kapitel-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 44px 0 72px;
 }
 
 /* Topbar: breadcrumb left + lang switcher right */
@@ -750,7 +757,7 @@ html {
     padding: 44px 24px 48px 32px;
   }
   .kapitel-main {
-    padding: 44px 48px 72px 48px;
+    padding: 0 32px;
   }
 }
 
@@ -762,10 +769,14 @@ html {
     display: none;
   }
   .kapitel-main {
-    padding: 32px 24px 80px;
+    padding: 0 24px;
+  }
+  .kapitel-inner {
+    padding: 24px 0 64px;
   }
   .kap-toc-toggle {
     display: flex;
+    margin-top: 24px;
   }
   .kap-topbar {
     margin-bottom: 24px;
@@ -786,5 +797,5 @@ html {
 @media (max-width: 639px) {
   .kapitel-titel { font-size: 26px; }
   .kapitel-body { font-size: 16px; line-height: 1.75; }
-  .kapitel-main { padding: 24px 20px 64px; }
+  .kapitel-main { padding: 0 20px; }
 }

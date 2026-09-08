@@ -66,16 +66,18 @@ const overviewTitle = lang === 'de' ? 'Lastannahmen' : 'Load Assumptions';
           </button>
           <nav class="kap-mobile-toc" id="kap-mobile-toc" aria-label={lang === 'de' ? 'Abschnitte' : 'Sections'}></nav>
 
-          <div class="kap-topbar">
-            <slot name="breadcrumb" />
-            <nav class="lang-switcher" aria-label="Sprache / Language">
-              <a href={canonicalDE} class={lang === 'de' ? 'active' : ''} aria-label="Deutsch" onclick="document.cookie='lang=de;path=/;max-age=31536000;SameSite=Lax'">DE</a>
-              <span class="slash" aria-hidden="true">/</span>
-              <a href={canonicalEN} class={lang === 'en' ? 'active' : ''} aria-label="English" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax'">EN</a>
-            </nav>
-          </div>
+          <div class="kapitel-inner">
+            <div class="kap-topbar">
+              <slot name="breadcrumb" />
+              <nav class="lang-switcher" aria-label="Sprache / Language">
+                <a href={canonicalDE} class={lang === 'de' ? 'active' : ''} aria-label="Deutsch" onclick="document.cookie='lang=de;path=/;max-age=31536000;SameSite=Lax'">DE</a>
+                <span class="slash" aria-hidden="true">/</span>
+                <a href={canonicalEN} class={lang === 'en' ? 'active' : ''} aria-label="English" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax'">EN</a>
+              </nav>
+            </div>
 
-          <slot />
+            <slot />
+          </div>
         </main>
       </div>
 
@@ -132,19 +134,19 @@ const overviewTitle = lang === 'de' ? 'Lastannahmen' : 'Load Assumptions';
         /* ── Sidebar chapter context ── */
         var ctx = document.getElementById('sidebar-ctx');
         if (ctx) {
-          var nr = document.querySelector('.kap-nr-playfair');
-          var nrLabel = document.querySelector('.kap-header-label');
+          var header = document.querySelector('.kap-header');
+          var nrLabel = header ? header.dataset.label : null;
           var ttl = document.querySelector('.kapitel-titel');
           if (nrLabel) {
             var nrEl = document.createElement('span');
             nrEl.className = 'sidebar-ctx-nr';
-            nrEl.textContent = nrLabel.textContent;
+            nrEl.textContent = nrLabel;
             ctx.appendChild(nrEl);
           }
           if (ttl) {
             var ttlEl = document.createElement('span');
             ttlEl.className = 'sidebar-ctx-ttl';
-            ttlEl.textContent = ttl.textContent;
+            ttlEl.textContent = ttl.textContent.trim();
             ctx.appendChild(ttlEl);
           }
         }

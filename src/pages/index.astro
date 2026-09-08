@@ -29,9 +29,9 @@ export const prerender = false;
 
     /* ── Container ── */
     .hw {
-      max-width: 940px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 56px 24px 88px;
+      padding: 72px 40px 88px;
       font-family: 'Geist', Inter, system-ui, sans-serif;
       color: var(--c-text);
     }
@@ -44,22 +44,20 @@ export const prerender = false;
       .s4 { animation: fi 480ms 360ms ease both; }
     }
 
-    /* ── Top nav: lang-flip ── */
-    .start-nav {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 56px;
-    }
-
-    /* ── Flag toggle ── */
+    /* ── Flag toggle — fix in der Ecke ── */
     .lang-flip {
-      position: relative;
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 100;
       display: inline-flex;
       align-items: center;
       width: 68px;
       height: 32px;
       border-radius: 999px;
-      background: rgba(0,0,0,0.04);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--c-divider);
       text-decoration: none;
       cursor: pointer;
@@ -167,6 +165,12 @@ export const prerender = false;
       color: var(--c-meta);
     }
 
+    /* Overlay-Trick: ganzer Werkblock macht den Titel anklickbar und rot */
+    .werk-body {
+      position: relative;
+      cursor: pointer;
+    }
+
     .wt1 {
       display: block;
       font-size: 34px;
@@ -176,10 +180,19 @@ export const prerender = false;
       color: var(--c-text);
       text-decoration: none;
     }
+    .wt1::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
     @media (prefers-reduced-motion: no-preference) {
       .wt1 { transition: color 120ms; }
     }
-    .wt1:hover { color: var(--c-accent); }
+    .werk-body:hover .wt1 { color: var(--c-accent); }
+
+    /* Links über dem Overlay */
+    .link-reihe,
+    .teile-raster { position: relative; z-index: 1; }
 
     .wt2 {
       display: block;
@@ -219,6 +232,8 @@ export const prerender = false;
       flex-wrap: wrap;
       gap: 6px 24px;
       align-items: baseline;
+      position: relative;
+      z-index: 1;
     }
 
     .link-primaer {
@@ -346,25 +361,22 @@ export const prerender = false;
 
     @media (max-width: 639px) {
       .hw { padding: 40px 20px 80px; }
-      .start-nav { margin-bottom: 40px; }
     }
   </style>
 </head>
 <body>
 
-<div class="hw">
-  <!-- 1. Sprachumschalter -->
-  <div class="start-nav s1">
-    <a href="/en/" class="lang-flip" aria-label="Zu Englisch wechseln" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax'">
-      <img src="/flags/de.svg" class="lf-bg lf-bg-de" width="18" height="12" alt="" aria-hidden="true" />
-      <img src="/flags/gb.svg" class="lf-bg lf-bg-en" width="18" height="12" alt="" aria-hidden="true" />
-      <span class="lf-knob" aria-hidden="true">
-        <img src="/flags/de.svg" class="lf-flag" width="19" height="13" alt="Deutsch" />
-      </span>
-    </a>
-  </div>
+<!-- Flaggen-Toggle: fix in der Ecke -->
+<a href="/en/" class="lang-flip s1" aria-label="Zu Englisch wechseln" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax'">
+  <img src="/flags/de.svg" class="lf-bg lf-bg-de" width="18" height="12" alt="" aria-hidden="true" />
+  <img src="/flags/gb.svg" class="lf-bg lf-bg-en" width="18" height="12" alt="" aria-hidden="true" />
+  <span class="lf-knob" aria-hidden="true">
+    <img src="/flags/de.svg" class="lf-flag" width="19" height="13" alt="Deutsch" />
+  </span>
+</a>
 
-  <!-- 2. Wortmarke + Beischrift -->
+<div class="hw">
+  <!-- Wortmarke + Beischrift -->
   <div class="start-grid s2">
     <div class="start-label-col"></div>
     <div>
@@ -373,11 +385,11 @@ export const prerender = false;
     </div>
   </div>
 
-  <!-- 3. Trennlinie -->
+  <!-- Trennlinie -->
   <hr class="start-divider s3" />
 
-  <!-- 4. Werk-Block im Grid -->
-  <div class="start-grid s3" style="margin-top: 40px;">
+  <!-- Werk-Block im Grid -->
+  <div class="start-grid s3 werk-body" style="margin-top: 40px;">
     <div class="start-label-col werk-label">
       <span class="werk-ziffer">01</span>
       <span class="werk-rubrik">Arbeit</span>
