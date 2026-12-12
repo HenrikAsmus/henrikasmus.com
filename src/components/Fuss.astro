@@ -1,0 +1,8 @@
+---
+interface Props { lang: 'de' | 'en'; }
+const de = Astro.props.lang === 'de';
+---
+<footer class="x-fuss">
+  <span>© 2026 Henrik Asmus | <a href="mailto:HenrikAsmus@proton.me">HenrikAsmus@proton.me</a></span>
+  <span>{de ? 'Letzte Änderung: Dezember 2026' : 'Last updated: December 2026'}</span>
+</footer>

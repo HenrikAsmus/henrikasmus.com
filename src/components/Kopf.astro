@@ -1,0 +1,32 @@
+---
+interface Props {
+  lang: 'de' | 'en';
+  canonicalDE: string;
+  canonicalEN: string;
+  aktiv?: 'start' | 'arbeit';
+}
+const { lang, canonicalDE, canonicalEN, aktiv } = Astro.props;
+const de = lang === 'de';
+const home = de ? '/' : '/en/';
+const arbeit = de ? '/lastannahmen/' : '/en/load-assumptions/';
+const pdf = de ? '/pdf/Lastannahmen.pdf' : '/pdf/Load-Assumptions.pdf';
+---
+<header class="x-kopf">
+  <a href={home} class="x-name">Henrik Asmus</a>
+  <div class="x-kopf-rechts">
+    {de ? 'Technologie, Infrastruktur und Kapital' : 'Technology, infrastructure and capital'}<br />
+    {de ? 'Schriften und Untersuchungen' : 'Writings and studies'}
+  </div>
+</header>
+<nav class="x-menu" aria-label={de ? 'Hauptmenü' : 'Main menu'}>
+  <ul>
+    <li><a href={home} aria-current={aktiv === 'start' ? 'page' : undefined}>{de ? 'Startseite' : 'Home'}</a></li>
+    <li><a href={arbeit} aria-current={aktiv === 'arbeit' ? 'page' : undefined}>{de ? 'Lastannahmen' : 'Load Assumptions'}</a></li>
+    <li><a href={pdf}>PDF</a></li>
+    <li><a href="mailto:HenrikAsmus@proton.me">{de ? 'Kontakt' : 'Contact'}</a></li>
+  </ul>
+  <ul>
+    <li><a href={canonicalDE} aria-current={de ? 'true' : undefined} onclick="document.cookie='lang=de;path=/;max-age=31536000;SameSite=Lax'">Deutsch</a></li>
+    <li><a href={canonicalEN} aria-current={!de ? 'true' : undefined} onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax'">English</a></li>
+  </ul>
+</nav>

@@ -1,5 +1,8 @@
 ---
 export const prerender = false;
+import Kopf from '../../components/Kopf.astro';
+import Fuss from '../../components/Fuss.astro';
+import Intro from '../../components/Intro.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -20,393 +23,48 @@ export const prerender = false;
   <meta name="twitter:title" content="Load Assumptions" />
   <meta name="twitter:description" content="Ethereum as Fundamental Digital Infrastructure — by Henrik Asmus" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/styles/global.css" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    .hw {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 72px 40px 88px;
-      font-family: 'Geist', Inter, system-ui, sans-serif;
-      color: var(--c-text);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      @keyframes fi { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-      .s1 { animation: fi 480ms 0ms ease both; }
-      .s2 { animation: fi 480ms 120ms ease both; }
-      .s3 { animation: fi 480ms 240ms ease both; }
-      .s4 { animation: fi 480ms 360ms ease both; }
-    }
-
-    .lang-flip {
-      position: fixed;
-      top: 20px;
-      right: 24px;
-      z-index: 100;
-      display: inline-flex;
-      align-items: center;
-      width: 68px;
-      height: 32px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1px solid var(--c-divider);
-      text-decoration: none;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .lang-flip { transition: border-color 120ms; }
-    }
-    .lang-flip:hover { border-color: var(--c-muted); }
-
-    .lf-bg {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      opacity: 0.28;
-      pointer-events: none;
-      user-select: none;
-      display: block;
-      width: 18px;
-      height: auto;
-      border-radius: 2px;
-    }
-    .lf-bg-de { left: 7px; }
-    .lf-bg-en { right: 7px; }
-
-    .lf-knob {
-      position: absolute;
-      top: 2px;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.18), 0 0 0 0.5px rgba(0,0,0,0.05);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      user-select: none;
-      /* EN: knob on right */
-      left: 38px;
-    }
-    .lf-flag {
-      display: block;
-      width: 19px;
-      height: auto;
-      border-radius: 2px;
-    }
-
-    .start-grid {
-      display: grid;
-      grid-template-columns: 132px minmax(0, 1fr);
-      gap: 0 56px;
-    }
-
-    .start-label-col { }
-
-    .name {
-      font-family: 'Pinyon Script', cursive;
-      font-size: 82px;
-      font-weight: 400;
-      line-height: 1.0;
-      letter-spacing: 0.01em;
-      color: var(--c-text);
-    }
-    @media (max-width: 639px) { .name { font-size: 48px; } }
-
-    .tagline {
-      margin-top: 16px;
-      font-size: 15px;
-      font-weight: 400;
-      letter-spacing: -0.008em;
-      line-height: 1.6;
-      color: var(--c-sub);
-    }
-
-    .start-divider {
-      border: none;
-      border-top: 1px solid var(--c-divider);
-      margin: 96px 0 0;
-    }
-
-    .werk-label { padding-top: 4px; }
-
-    .werk-ziffer {
-      display: block;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 34px;
-      font-weight: 400;
-      line-height: 1;
-      color: var(--c-faint);
-    }
-
-    .werk-rubrik {
-      display: block;
-      margin-top: 8px;
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      color: var(--c-meta);
-    }
-
-    .werk-body {
-      position: relative;
-      cursor: pointer;
-    }
-
-    .wt1 {
-      display: block;
-      font-size: 34px;
-      font-weight: 500;
-      letter-spacing: -0.032em;
-      line-height: 1.18;
-      color: var(--c-text);
-      text-decoration: none;
-    }
-    .wt1::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .wt1 { transition: color 120ms; }
-    }
-    .werk-body:hover .wt1 { color: var(--c-accent); }
-
-    .link-reihe,
-    .teile-raster { position: relative; z-index: 1; }
-
-    .wt2 {
-      display: block;
-      font-size: 34px;
-      font-weight: 500;
-      letter-spacing: -0.032em;
-      line-height: 1.18;
-      color: var(--c-muted);
-    }
-
-    @media (max-width: 639px) {
-      .wt1, .wt2 { font-size: 24px; }
-    }
-
-    .werk-meta {
-      margin-top: 14px;
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: -0.005em;
-      color: var(--c-meta);
-    }
-
-    .werk-desc {
-      margin-top: 16px;
-      font-size: 15px;
-      font-weight: 400;
-      letter-spacing: -0.007em;
-      line-height: 1.72;
-      color: var(--c-sub);
-      max-width: 600px;
-    }
-
-    .link-reihe {
-      margin-top: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 24px;
-      align-items: baseline;
-      position: relative;
-      z-index: 1;
-    }
-
-    .link-primaer {
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: -0.008em;
-      color: var(--c-text);
-      text-decoration: underline;
-      text-decoration-color: transparent;
-      text-underline-offset: 3px;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .link-primaer { transition: color 120ms, text-decoration-color 120ms; }
-    }
-    .link-primaer:hover { color: var(--c-accent); text-decoration-color: var(--c-accent); }
-
-    .link-pdf {
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: -0.008em;
-      color: var(--c-pdf);
-      text-decoration: underline;
-      text-decoration-color: transparent;
-      text-underline-offset: 3px;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .link-pdf { transition: color 120ms, text-decoration-color 120ms; }
-    }
-    .link-pdf:hover { color: var(--c-text); text-decoration-color: var(--c-text); }
-
-    .teile-raster {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      border-top: 1px solid var(--c-divider);
-    }
-
-    .teil-zelle {
-      padding: 16px 20px 16px 0;
-      text-decoration: none;
-    }
-    .teil-zelle + .teil-zelle {
-      border-left: 1px solid var(--c-divider);
-      padding-left: 20px;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .teil-name { transition: color 120ms; }
-    }
-    .teil-zelle:hover .teil-name { color: var(--c-accent); }
-
-    .teil-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      color: var(--c-meta);
-      margin-bottom: 6px;
-    }
-
-    .teil-name {
-      display: block;
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: -0.005em;
-      color: var(--c-text);
-      margin-bottom: 4px;
-    }
-
-    .teil-desc {
-      display: block;
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: -0.004em;
-      line-height: 1.5;
-      color: var(--c-sub);
-    }
-
-    .kontakt-label-col { padding-top: 2px; }
-
-    .kontakt-label {
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      color: var(--c-meta);
-    }
-
-    .contact-email {
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: -0.006em;
-      color: var(--c-text);
-      text-decoration: underline;
-      text-decoration-color: transparent;
-      text-underline-offset: 3px;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .contact-email { transition: color 120ms, text-decoration-color 120ms; }
-    }
-    .contact-email:hover { color: var(--c-accent); text-decoration-color: var(--c-accent); }
-
-    @media (max-width: 700px) {
-      .start-grid { grid-template-columns: 1fr; }
-      .start-label-col { display: none; }
-      .teile-raster { grid-template-columns: 1fr; }
-      .teil-zelle + .teil-zelle {
-        border-left: none;
-        border-top: 1px solid var(--c-divider);
-        padding-left: 0;
-      }
-    }
-
-    @media (max-width: 639px) {
-      .hw { padding: 40px 20px 80px; }
-    }
-  </style>
+  <link rel="stylesheet" href="/styles/v2000.css" />
 </head>
-<body>
+<body class="x">
+<Intro lang="en" />
 
-<!-- Language toggle: fixed in corner -->
-<a href="/" class="lang-flip s1" aria-label="Switch to German" onclick="document.cookie='lang=de;path=/;max-age=31536000;SameSite=Lax'">
-  <img src="/flags/de.svg" class="lf-bg lf-bg-de" width="18" height="12" alt="" aria-hidden="true" />
-  <img src="/flags/gb.svg" class="lf-bg lf-bg-en" width="18" height="12" alt="" aria-hidden="true" />
-  <span class="lf-knob" aria-hidden="true">
-    <img src="/flags/gb.svg" class="lf-flag" width="19" height="13" alt="English" />
-  </span>
-</a>
+<div class="x-blatt">
+  <Kopf lang="en" canonicalDE="/" canonicalEN="/en/" aktiv="start" />
 
-<div class="hw">
-  <!-- Wordmark + tagline -->
-  <div class="start-grid s2">
-    <div class="start-label-col"></div>
-    <div>
-      <h1 class="name">Henrik Asmus</h1>
-      <p class="tagline">Student of industrial engineering.<br>Research on technology, infrastructure and capital.</p>
-    </div>
-  </div>
+  <main class="x-inhalt">
+    <p>I study industrial engineering and look at how technology, infrastructure and capital fit together. This page lists my work, to read online or download.</p>
 
-  <hr class="start-divider s3" />
+    <h2 class="x-h">Publications</h2>
 
-  <!-- Work block -->
-  <div class="start-grid s3 werk-body" style="margin-top: 40px;">
-    <div class="start-label-col werk-label">
-      <span class="werk-ziffer">01</span>
-      <span class="werk-rubrik">Work</span>
-    </div>
-    <div>
-      <a href="/en/load-assumptions/" class="wt1">Load Assumptions</a>
-      <span class="wt2">Ethereum as Fundamental Digital Infrastructure</span>
-      <p class="werk-meta">Self-published · July 2026 · 302 pages</p>
-      <p class="werk-desc">The study examines Ethereum against twelve criteria for fundamental infrastructure, in two states: the current one as of March 2026, and the one that would result from full implementation of the roadmap. Written for corporate decision-makers, capital allocators, technical architects and policymakers.</p>
+    <div class="x-eintrag">
+      <a href="/en/load-assumptions/" class="x-cover" aria-label="Read Load Assumptions online">
+        <span class="x-cover-titel">Load Assumptions</span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3 L16.5 14 H3.5 Z" stroke="#C9D2E0" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 17 H18" stroke="#C9D2E0" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span class="x-cover-autor">HENRIK ASMUS</span>
+      </a>
+      <div>
+        <p class="x-zitat">Asmus, Henrik (2026): <b>Load Assumptions. Ethereum as Fundamental Digital Infrastructure.</b> Self-published, July 2026, 302 pages.</p>
+        <p class="x-abstract">The study examines Ethereum against twelve criteria for fundamental infrastructure, in two states: the current one as of March 2026, and the one that would result from full implementation of the roadmap. Written for corporate decision-makers, capital allocators, technical architects and policymakers.</p>
+        <div class="x-links">
+          [<a href="/en/load-assumptions/">Read online</a>]<span></span>[<a href="/pdf/Lastannahmen.pdf">PDF, German</a>]<span></span>[<a href="/pdf/Load-Assumptions.pdf">PDF, English</a>]
+        </div>
 
-      <div class="link-reihe">
-        <a href="/en/load-assumptions/" class="link-primaer">Read online →</a>
-        <a href="/pdf/Lastannahmen.pdf" class="link-pdf">PDF German</a>
-        <a href="/pdf/Load-Assumptions.pdf" class="link-pdf">PDF English</a>
-      </div>
-
-      <div class="teile-raster">
-        <a href="/en/load-assumptions/#framework" class="teil-zelle">
-          <span class="teil-label">Chapters 0–3</span>
-          <span class="teil-name">Framework</span>
-          <span class="teil-desc">Question, criteria, reference infrastructures</span>
-        </a>
-        <a href="/en/load-assumptions/#assessment" class="teil-zelle">
-          <span class="teil-label">Chapters 4–6</span>
-          <span class="teil-name">Assessment</span>
-          <span class="teil-desc">Current state, target state, verdict</span>
-        </a>
-        <a href="/en/load-assumptions/#implications" class="teil-zelle">
-          <span class="teil-label">Chapter 7</span>
-          <span class="teil-name">Implications</span>
-          <span class="teil-desc">What this means for decision-makers</span>
-        </a>
+        <table class="x-tab" style="margin-top:18px">
+          <thead><tr><th>Ch.</th><th>Structure of the study</th></tr></thead>
+          <tbody>
+            <tr><td class="x-nr">0–3</td><td><a href="/en/load-assumptions/#framework">Framework</a><span class="x-kurz">Question, criteria, reference infrastructures</span></td></tr>
+            <tr><td class="x-nr">4–6</td><td><a href="/en/load-assumptions/#assessment">Assessment</a><span class="x-kurz">Current state, target state, verdict</span></td></tr>
+            <tr><td class="x-nr">7</td><td><a href="/en/load-assumptions/#implications">Implications</a><span class="x-kurz">What this means for decision-makers</span></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
-  </div>
 
-  <hr class="start-divider s4" style="margin-top: 96px;" />
+    <h2 class="x-h">Contact</h2>
+    <p>Questions and feedback on the study are welcome by email: <a href="mailto:HenrikAsmus@proton.me">HenrikAsmus@proton.me</a></p>
+  </main>
 
-  <div class="start-grid s4" style="margin-top: 32px;">
-    <div class="start-label-col kontakt-label-col">
-      <span class="kontakt-label">Contact</span>
-    </div>
-    <div>
-      <a href="mailto:HenrikAsmus@proton.me" class="contact-email">HenrikAsmus@proton.me</a>
-    </div>
-  </div>
+  <Fuss lang="en" />
 </div>
 
 </body>

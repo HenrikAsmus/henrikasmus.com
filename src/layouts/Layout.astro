@@ -1,4 +1,6 @@
 ---
+import Kopf from '../components/Kopf.astro';
+import Fuss from '../components/Fuss.astro';
 interface Props {
   title: string;
   lang: 'de' | 'en';
@@ -42,15 +44,17 @@ const overviewTitle = lang === 'de' ? 'Lastannahmen' : 'Load Assumptions';
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles/global.css" />
+  {breit && <link rel="stylesheet" href="/styles/v2000.css" />}
 </head>
-<body>
+<body class={breit ? 'x' : undefined}>
   {breit ? (
     <Fragment>
       <div class="reading-progress"><div class="reading-progress-fill" id="rp-fill"></div></div>
 
+      <div class="x-blatt x-breit">
+      <Kopf lang={lang} canonicalDE={canonicalDE} canonicalEN={canonicalEN} aktiv="arbeit" />
       <div class="kapitel-layout">
         <aside class="kapitel-sidebar">
-          <a href={homeHref} class="sidebar-home">Henrik Asmus</a>
           <a href={backHref} class="sidebar-back">← {lang === 'de' ? 'Übersicht' : 'Overview'}</a>
           <div class="sidebar-ctx" id="sidebar-ctx"></div>
           <nav class="sidebar-toc" id="sidebar-toc" aria-label={lang === 'de' ? 'Abschnitte' : 'Sections'}></nav>
@@ -69,16 +73,13 @@ const overviewTitle = lang === 'de' ? 'Lastannahmen' : 'Load Assumptions';
           <div class="kapitel-inner">
             <div class="kap-topbar">
               <slot name="breadcrumb" />
-              <nav class="lang-switcher" aria-label="Sprache / Language">
-                <a href={canonicalDE} class={lang === 'de' ? 'active' : ''} aria-label="Deutsch" onclick="document.cookie='lang=de;path=/;max-age=31536000;SameSite=Lax'">DE</a>
-                <span class="slash" aria-hidden="true">/</span>
-                <a href={canonicalEN} class={lang === 'en' ? 'active' : ''} aria-label="English" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax'">EN</a>
-              </nav>
             </div>
 
             <slot />
           </div>
         </main>
+      </div>
+      <Fuss lang={lang} />
       </div>
 
       <!-- Command palette -->
@@ -270,7 +271,7 @@ const overviewTitle = lang === 'de' ? 'Lastannahmen' : 'Load Assumptions';
 <style>
   /* ── Overview page ────────────────────────────────────── */
   .ov-page {
-    max-width: 1060px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 0 40px 120px;
   }
@@ -279,8 +280,8 @@ const overviewTitle = lang === 'de' ? 'Lastannahmen' : 'Load Assumptions';
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 0;
-    margin-bottom: 56px;
+    height: 68px;
+    margin-bottom: 0;
     font-size: 13px;
     letter-spacing: -0.005em;
   }
