@@ -1,0 +1,214 @@
+---
+/* Vorspann: ein Stromkreis zeichnet sich, der Schalter schließt,
+   Strom fließt, die Last leuchtet auf, dann erscheint die Seite.
+   Einmal pro Sitzung. Überspringbar per Klick oder Taste.
+   Bei „Bewegung reduzieren“ entfällt er ganz. */
+interface Props { lang: 'de' | 'en'; }
+const de = Astro.props.lang === 'de';
+---
+<script is:inline>
+  (function () {
+    try {
+      var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!ruhig && !sessionStorage.getItem('vorspann')) {
+        document.documentElement.classList.add('vorspann');
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="vs" id="vs" aria-hidden="true">
+  <div class="vs-blatt">
+    <svg class="vs-plan" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="vs-glut" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#FFE7A3" stop-opacity="1" />
+          <stop offset="0.45" stop-color="#FFC94A" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#FFC94A" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Leitungen -->
+      <g class="vs-draht" fill="none" stroke="#111" stroke-width="2" stroke-linecap="square">
+        <path pathLength="1" d="M100 142 V80 H220" style="--d:0ms" />
+        <path pathLength="1" d="M300 80 H500 V128" style="--d:250ms" />
+        <path pathLength="1" d="M500 172 V220 H100 V158" style="--d:500ms" />
+      </g>
+
+      <!-- Spannungsquelle -->
+      <g class="vs-teil" style="--d:650ms">
+        <line x1="78" y1="142" x2="122" y2="142" stroke="#111" stroke-width="2" />
+        <line x1="90" y1="158" x2="110" y2="158" stroke="#111" stroke-width="5" />
+        <text x="62" y="138" class="vs-t">+</text>
+        <text x="40" y="156" class="vs-t">U</text>
+      </g>
+
+      <!-- Schalter -->
+      <g class="vs-teil" style="--d:750ms">
+        <circle cx="220" cy="80" r="3.5" fill="#fff" stroke="#111" stroke-width="2" />
+        <circle cx="300" cy="80" r="3.5" fill="#fff" stroke="#111" stroke-width="2" />
+        <line class="vs-hebel" x1="220" y1="80" x2="298" y2="80" stroke="#111" stroke-width="2" stroke-linecap="round" />
+        <text x="244" y="112" class="vs-t">S</text>
+      </g>
+
+      <!-- Last (Leuchte) -->
+      <circle class="vs-glut" cx="500" cy="150" r="70" fill="url(#vs-glut)" />
+      <g class="vs-teil" style="--d:850ms">
+        <circle class="vs-kolben" cx="500" cy="150" r="22" fill="#fff" stroke="#111" stroke-width="2" />
+        <path d="M484.4 134.4 L515.6 165.6 M515.6 134.4 L484.4 165.6" stroke="#111" stroke-width="2" />
+        <text x="534" y="146" class="vs-t">R</text>
+        <text x="534" y="162" class="vs-t vs-klein">{de ? 'Last' : 'load'}</text>
+      </g>
+
+      <!-- Stromfluss -->
+      <path class="vs-strom" d="M100 142 V80 H500 V128 M500 172 V220 H100 V158"
+            fill="none" stroke="#0B3D91" stroke-width="3.5" stroke-linecap="round" />
+    </svg>
+
+    <div class="vs-titel">{de ? 'Lastannahmen' : 'Load Assumptions'}</div>
+
+    <table class="vs-schriftfeld">
+      <tr><td>{de ? 'Benennung' : 'Title'}</td><td>{de ? 'Lastannahmen' : 'Load Assumptions'}</td></tr>
+      <tr><td>{de ? 'Gez.' : 'Drawn'}</td><td>H. Asmus</td></tr>
+      <tr><td>{de ? 'Blatt' : 'Sheet'}</td><td>1 / 1</td></tr>
+    </table>
+  </div>
+  <button class="vs-weiter" type="button" tabindex="-1">{de ? 'Überspringen' : 'Skip'}</button>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    var vs = document.getElementById('vs');
+    if (!vs) return;
+    if (!root.classList.contains('vorspann')) { vs.remove(); return; }
+    var fertig = false;
+    function ende(sofort) {
+      if (fertig) return;
+      fertig = true;
+      try { sessionStorage.setItem('vorspann', '1'); } catch (e) {}
+      vs.classList.add('vs-aus');
+      setTimeout(function () { root.classList.remove('vorspann'); vs.remove(); }, sofort ? 180 : 650);
+    }
+    setTimeout(function () { ende(false); }, 3700);
+    vs.addEventListener('click', function () { ende(true); });
+    window.addEventListener('keydown', function () { ende(true); }, { once: true });
+  })();
+</script>
+
+<style is:global>
+  .vs { display: none; }
+  html.vorspann { overflow: hidden; }
+  html.vorspann .vs {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    background: #D4D4CE;
+    cursor: pointer;
+    transition: opacity 600ms ease;
+  }
+  .vs.vs-aus { opacity: 0; }
+
+  .vs-blatt {
+    position: relative;
+    width: min(720px, 92vw);
+    padding: 28px 28px 22px;
+    background: #FFFFFF;
+    border: 1px solid #8E8E88;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.14);
+    outline: 1px solid #111;
+    outline-offset: -10px;
+  }
+  .vs-plan { display: block; width: 100%; height: auto; overflow: visible; }
+
+  .vs-t { font-family: Verdana, 'DejaVu Sans', sans-serif; font-size: 15px; fill: #111; }
+  .vs-klein { font-size: 11px; fill: #555; }
+
+  /* 1 · Leitungen zeichnen */
+  .vs-draht path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: vs-zeichnen 700ms cubic-bezier(.6,.1,.3,1) forwards;
+    animation-delay: var(--d);
+  }
+  @keyframes vs-zeichnen { to { stroke-dashoffset: 0; } }
+
+  /* 2 · Bauteile erscheinen */
+  .vs-teil { opacity: 0; animation: vs-da 260ms ease forwards; animation-delay: var(--d); }
+  @keyframes vs-da { to { opacity: 1; } }
+
+  /* 3 · Schalter schließt */
+  .vs-hebel {
+    transform-origin: 220px 80px;
+    transform: rotate(-24deg);
+    animation: vs-schalten 160ms cubic-bezier(.7,0,.9,.4) 1300ms forwards;
+  }
+  @keyframes vs-schalten { to { transform: rotate(0deg); } }
+
+  /* 4 · Strom fließt */
+  .vs-strom {
+    stroke-dasharray: 5 26;
+    stroke-dashoffset: 0;
+    opacity: 0;
+    animation:
+      vs-an 120ms linear 1460ms forwards,
+      vs-fluss 900ms linear 1460ms infinite;
+  }
+  @keyframes vs-an { to { opacity: 1; } }
+  @keyframes vs-fluss { to { stroke-dashoffset: -62; } }
+
+  /* 5 · Last leuchtet */
+  .vs-glut { opacity: 0; animation: vs-gluehen 700ms ease-out 1850ms forwards; }
+  @keyframes vs-gluehen {
+    0% { opacity: 0; } 30% { opacity: 0.55; } 45% { opacity: 0.25; } 100% { opacity: 1; }
+  }
+  .vs-kolben { animation: vs-kolben 500ms ease-out 1950ms forwards; }
+  @keyframes vs-kolben { to { fill: #FFF4CF; } }
+
+  /* 6 · Titel */
+  .vs-titel {
+    margin-top: 6px;
+    font-family: Georgia, 'DejaVu Serif', serif;
+    font-size: 26px;
+    font-weight: bold;
+    color: #111;
+    opacity: 0;
+    animation: vs-da 500ms ease 2350ms forwards;
+  }
+
+  .vs-schriftfeld {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    border-collapse: collapse;
+    font-family: Verdana, 'DejaVu Sans', sans-serif;
+    font-size: 10px;
+    line-height: 1.3;
+    color: #111;
+    opacity: 0;
+    animation: vs-da 300ms ease 900ms forwards;
+  }
+  .vs-schriftfeld td { border: 1px solid #111; padding: 3px 7px; background: #fff; }
+  .vs-schriftfeld td:first-child { color: #666; }
+
+  .vs-weiter {
+    position: fixed;
+    right: 16px;
+    bottom: 14px;
+    background: none;
+    border: 0;
+    font-family: Verdana, 'DejaVu Sans', sans-serif;
+    font-size: 11px;
+    color: #555;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  @media (max-width: 640px) {
+    .vs-blatt { padding: 16px 14px 70px; }
+    .vs-titel { font-size: 20px; }
+  }
+</style>
