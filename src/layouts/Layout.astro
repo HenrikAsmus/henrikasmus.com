@@ -1,6 +1,7 @@
 ---
 import Kopf from '../components/Kopf.astro';
 import Fuss from '../components/Fuss.astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 interface Props {
   title: string;
   lang: 'de' | 'en';
@@ -265,6 +266,7 @@ const overviewTitle = lang === 'de' ? 'Lastannahmen' : 'Load Assumptions';
       })();
     </script>
   )}
+  <SpeedInsights />
 </body>
 </html>
 
