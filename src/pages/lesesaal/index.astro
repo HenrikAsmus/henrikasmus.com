@@ -1,0 +1,48 @@
+---
+import Kopf from '../../components/Kopf.astro';
+import Fuss from '../../components/Fuss.astro';
+const site = 'https://loadassumptions.xyz';
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lesesaal | Henrik Asmus</title>
+  <meta name="description" content="Schriften anderer, die ich für außergewöhnlich halte: geistreich, weitsichtig, bis heute lehrreich. Alle gemeinfrei, zum Lesen und Herunterladen, ohne Werbung." />
+  <link rel="canonical" href={`${site}/lesesaal/`} />
+  <link rel="alternate" hreflang="de" href={`${site}/lesesaal/`} />
+  <link rel="alternate" hreflang="en" href={`${site}/en/reading-room/`} />
+  <link rel="alternate" hreflang="x-default" href={`${site}/lesesaal/`} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles/v2000.css" />
+</head>
+<body class="x">
+<div class="x-blatt">
+  <Kopf lang="de" canonicalDE="/lesesaal/" canonicalEN="/en/reading-room/" aktiv="lesesaal" />
+
+  <main class="x-inhalt">
+    <p class="x-klein" style="margin-bottom:14px"><a href="/">Startseite</a> &gt; Lesesaal</p>
+    <h1 style="margin:0 0 10px;font-size:26px;line-height:1.2">Lesesaal</h1>
+    <p>Schriften anderer, die ich für außergewöhnlich halte: geistreich, weitsichtig, bis heute lehrreich. Alle gemeinfrei, zum Lesen und Herunterladen, ohne Werbung.</p>
+
+    <h2 class="x-h">Nikola Tesla</h2>
+
+    <div id="tesla-1900">
+      <p class="x-zitat">Tesla, Nikola (1900): <b>The Problem of Increasing Human Energy. With Special Reference to the Harnessing of the Sun’s Energy.</b> The Century Magazine 60 (2), Juni 1900, S. 175–211.</p>
+      <p class="x-abstract">Teslas großer Essay über Energie, Fortschritt und die Nutzung der Sonnenenergie.</p>
+      <div class="x-links">[<a href="/lesesaal/tesla-1900-problem-of-increasing-human-energy.pdf">PDF, Originalscan, englisch</a>]</div>
+    </div>
+
+    <div id="tesla-1931" style="margin-top:22px">
+      <p class="x-zitat">Tesla, Nikola (1931): <b>Our Future Motive Power.</b> Everyday Science and Mechanics, Dezember 1931, S. 230–236.</p>
+      <p class="x-abstract">Tesla über Kraftwerke der Zukunft, darunter ein Meereswärmekraftwerk.</p>
+      <div class="x-links">[<a href="/lesesaal/tesla-1931-our-future-motive-power.pdf">PDF, Originalseite und Abschrift, englisch</a>]</div>
+    </div>
+  </main>
+
+  <Fuss lang="de" />
+</div>
+</body>
+</html>

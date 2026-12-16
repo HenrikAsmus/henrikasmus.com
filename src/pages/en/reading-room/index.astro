@@ -1,0 +1,48 @@
+---
+import Kopf from '../../../components/Kopf.astro';
+import Fuss from '../../../components/Fuss.astro';
+const site = 'https://loadassumptions.xyz';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reading Room | Henrik Asmus</title>
+  <meta name="description" content="Writings by others that I consider exceptional: brilliant, far-sighted and still instructive today. All in the public domain, free to read and download, without ads." />
+  <link rel="canonical" href={`${site}/en/reading-room/`} />
+  <link rel="alternate" hreflang="de" href={`${site}/lesesaal/`} />
+  <link rel="alternate" hreflang="en" href={`${site}/en/reading-room/`} />
+  <link rel="alternate" hreflang="x-default" href={`${site}/lesesaal/`} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles/v2000.css" />
+</head>
+<body class="x">
+<div class="x-blatt">
+  <Kopf lang="en" canonicalDE="/lesesaal/" canonicalEN="/en/reading-room/" aktiv="lesesaal" />
+
+  <main class="x-inhalt">
+    <p class="x-klein" style="margin-bottom:14px"><a href="/en/">Home</a> &gt; Reading Room</p>
+    <h1 style="margin:0 0 10px;font-size:26px;line-height:1.2">Reading Room</h1>
+    <p>Writings by others that I consider exceptional: brilliant, far-sighted and still instructive today. All in the public domain, free to read and download, without ads.</p>
+
+    <h2 class="x-h">Nikola Tesla</h2>
+
+    <div id="tesla-1900">
+      <p class="x-zitat">Tesla, Nikola (1900): <b>The Problem of Increasing Human Energy. With Special Reference to the Harnessing of the Sun’s Energy.</b> The Century Magazine 60 (2), June 1900, pp. 175–211.</p>
+      <p class="x-abstract">Tesla's great essay on energy, progress and harnessing the sun's energy.</p>
+      <div class="x-links">[<a href="/lesesaal/tesla-1900-problem-of-increasing-human-energy.pdf">PDF, original scan</a>]</div>
+    </div>
+
+    <div id="tesla-1931" style="margin-top:22px">
+      <p class="x-zitat">Tesla, Nikola (1931): <b>Our Future Motive Power.</b> Everyday Science and Mechanics, December 1931, pp. 230–236.</p>
+      <p class="x-abstract">Tesla on the power plants of the future, including an ocean thermal power plant.</p>
+      <div class="x-links">[<a href="/lesesaal/tesla-1931-our-future-motive-power.pdf">PDF, original page and transcript</a>]</div>
+    </div>
+  </main>
+
+  <Fuss lang="en" />
+</div>
+</body>
+</html>
