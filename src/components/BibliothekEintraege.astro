@@ -7,9 +7,10 @@ const basis = de ? '/bibliothek/' : '/en/library/';
 ---
 {werke.map((w, i) => (
   <div class="x-eintrag" id={w.slug} style={i > 0 ? 'margin-top:26px' : undefined}>
-    <a href={`${basis}${w.slug}/`} class="x-cover" aria-label={de ? `${w.titel} online lesen` : `Read ${w.titel} online`}>
+    <a href={`${basis}${w.slug}/`} class={w.portraet ? 'x-cover x-cover-mit-bild' : 'x-cover'} aria-label={de ? `${w.titel} online lesen` : `Read ${w.titel} online`}>
+      {w.portraet && <img class="x-cover-bild" src={w.portraet} alt="" />}
       <span class="x-cover-titel">{w.coverTitel}</span>
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" set:html={w.symbol}></svg>
+      {!w.portraet && <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" set:html={w.symbol}></svg>}
       <span class="x-cover-autor">{w.autor.toUpperCase()}</span>
     </a>
     <div>

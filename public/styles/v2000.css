@@ -492,3 +492,25 @@ body.x {
 .x-lesen-gedicht { margin: 10px 0 14px 24px; font-style: italic; }
 .x-lesen-notiz { font-size: 13px; color: var(--x-grau); }
 .x-lesen hr { border: 0; border-top: 1px solid var(--x-linie); margin: 28px 0; }
+
+/* ── Cover mit Porträt (Bibliothek) ── */
+.x-cover-bild {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  width: 100%; height: 58%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  filter: grayscale(1) contrast(1.05);
+}
+.x-cover-mit-bild::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 58%;
+  background: linear-gradient(to bottom, var(--x-band) 0%, rgba(36, 52, 79, 0) 28%, rgba(36, 52, 79, 0) 72%, rgba(20, 28, 42, 0.85) 100%);
+  pointer-events: none;
+}
+.x-cover-mit-bild .x-cover-titel,
+.x-cover-mit-bild .x-cover-autor { z-index: 1; }
+.x-cover-mit-bild .x-cover-autor { color: #FFFFFF; }
+.x a.x-cover-mit-bild:hover .x-cover-bild { filter: grayscale(1) contrast(1.05) brightness(1.08); }

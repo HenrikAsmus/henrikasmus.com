@@ -22,6 +22,8 @@ export interface Werk {
   coverTitel: string;
   /** SVG-Pfade fürs Cover-Symbol (viewBox 0 0 20 20) */
   symbol: string;
+  /** Optionales Schwarzweiß-Porträt fürs Cover */
+  portraet?: string;
   zitat: Record<Sprache, string>;
   kurz: Record<Sprache, string>;
   vorspann?: Record<Sprache, string>;
@@ -38,6 +40,7 @@ export const werke: Werk[] = [
     titel: 'The Problem of Increasing Human Energy',
     untertitel: 'With Special Reference to the Harnessing of the Sun’s Energy',
     coverTitel: 'The Problem of Increasing Human Energy',
+    portraet: '/bibliothek/tesla-portraet.jpg',
     symbol:
       '<circle cx="10" cy="10" r="3.6" stroke="#C9D2E0" stroke-width="1.4"/><path d="M10 1.5 V4 M10 16 V18.5 M1.5 10 H4 M16 10 H18.5 M4 4 L5.8 5.8 M14.2 14.2 L16 16 M16 4 L14.2 5.8 M5.8 14.2 L4 16" stroke="#C9D2E0" stroke-width="1.4" stroke-linecap="round"/>',
     zitat: {
@@ -58,6 +61,7 @@ export const werke: Werk[] = [
     jahr: 1931,
     titel: 'Our Future Motive Power',
     coverTitel: 'Our Future Motive Power',
+    portraet: '/bibliothek/tesla-portraet.jpg',
     symbol:
       '<path d="M2 8 Q5 5 8 8 T14 8 T20 8" stroke="#C9D2E0" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M2 13 Q5 10 8 13 T14 13 T20 13" stroke="#C9D2E0" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M2 18 H18" stroke="#C9D2E0" stroke-width="1.4" stroke-linecap="round"/>',
     zitat: {
