@@ -473,3 +473,22 @@ body.x {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ── Bibliothek: Lesefassungen ── */
+.x-lesen { margin-top: 26px; font-size: 16px; line-height: 1.7; }
+.x-lesen p { margin: 0 0 14px; }
+.x-lesen h2 {
+  font-size: 19px;
+  margin: 34px 0 12px;
+  padding: 0 0 3px;
+  border-bottom: 1px solid var(--x-linie);
+  color: var(--x-tinte);
+}
+.x-lesen-vorspann { font-style: italic; color: #444; padding-left: 10px; border-left: 3px solid var(--x-leiste); }
+.x-lesen figure { margin: 24px 0; padding: 10px; border: 1px solid var(--x-linie); background: #FFFFFF; }
+.x-lesen figure img { display: block; max-width: 100%; max-height: 640px; width: auto; height: auto; margin: 0 auto; }
+.x-lesen figcaption { margin-top: 8px; font-family: var(--f-ui); font-size: 12px; line-height: 1.55; color: #444; }
+.x-lesen-fignote { display: block; margin-top: 4px; color: var(--x-grau); }
+.x-lesen-gedicht { margin: 10px 0 14px 24px; font-style: italic; }
+.x-lesen-notiz { font-size: 13px; color: var(--x-grau); }
+.x-lesen hr { border: 0; border-top: 1px solid var(--x-linie); margin: 28px 0; }

@@ -1,0 +1,27 @@
+---
+import { werke } from '../data/bibliothek/werke';
+interface Props { lang: 'de' | 'en' }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const basis = de ? '/bibliothek/' : '/en/library/';
+---
+{werke.map((w, i) => (
+  <div class="x-eintrag" id={w.slug} style={i > 0 ? 'margin-top:26px' : undefined}>
+    <a href={`${basis}${w.slug}/`} class="x-cover" aria-label={de ? `${w.titel} online lesen` : `Read ${w.titel} online`}>
+      <span class="x-cover-titel">{w.coverTitel}</span>
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" set:html={w.symbol}></svg>
+      <span class="x-cover-autor">{w.autor.toUpperCase()}</span>
+    </a>
+    <div>
+      <p class="x-zitat" set:html={w.zitat[lang]} />
+      <p class="x-abstract">{w.kurz[lang]}</p>
+      <div class="x-links">
+        {de ? (
+          <Fragment>[<a href={`/bibliothek/${w.slug}/`}>Online lesen, deutsch</a>]<span></span>[<a href={`/en/library/${w.slug}/`}>Online lesen, englisches Original</a>]<span></span>[<a href={w.pdf}>{w.pdfLabel.de}</a>]</Fragment>
+        ) : (
+          <Fragment>[<a href={`/en/library/${w.slug}/`}>Read online</a>]<span></span>[<a href={`/bibliothek/${w.slug}/`}>German translation</a>]<span></span>[<a href={w.pdf}>{w.pdfLabel.en}</a>]</Fragment>
+        )}
+      </div>
+    </div>
+  </div>
+))}

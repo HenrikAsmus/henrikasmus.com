@@ -3,13 +3,13 @@ interface Props {
   lang: 'de' | 'en';
   canonicalDE: string;
   canonicalEN: string;
-  aktiv?: 'start' | 'arbeit' | 'lesesaal';
+  aktiv?: 'start' | 'arbeit' | 'bibliothek';
 }
 const { lang, canonicalDE, canonicalEN, aktiv } = Astro.props;
 const de = lang === 'de';
 const home = de ? '/' : '/en/';
 const arbeit = de ? '/lastannahmen/' : '/en/load-assumptions/';
-const lesesaal = de ? '/lesesaal/' : '/en/reading-room/';
+const bibliothek = de ? '/bibliothek/' : '/en/library/';
 const pdf = de ? '/pdf/Lastannahmen.pdf' : '/pdf/Load-Assumptions.pdf';
 ---
 <header class="x-kopf">
@@ -23,7 +23,7 @@ const pdf = de ? '/pdf/Lastannahmen.pdf' : '/pdf/Load-Assumptions.pdf';
   <ul>
     <li><a href={home} aria-current={aktiv === 'start' ? 'page' : undefined}>{de ? 'Startseite' : 'Home'}</a></li>
     <li><a href={arbeit} aria-current={aktiv === 'arbeit' ? 'page' : undefined}>{de ? 'Lastannahmen' : 'Load Assumptions'}</a></li>
-    <li><a href={lesesaal} aria-current={aktiv === 'lesesaal' ? 'page' : undefined}>{de ? 'Lesesaal' : 'Reading Room'}</a></li>
+    <li><a href={bibliothek} aria-current={aktiv === 'bibliothek' ? 'page' : undefined}>{de ? 'Bibliothek' : 'Library'}</a></li>
     <li><a href={pdf}>PDF</a></li>
     <li><a href="mailto:HenrikAsmus@proton.me">{de ? 'Kontakt' : 'Contact'}</a></li>
   </ul>
