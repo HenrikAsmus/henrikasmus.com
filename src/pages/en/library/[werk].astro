@@ -1,0 +1,9 @@
+---
+import Lesefassung from '../../../components/Lesefassung.astro';
+import { werke } from '../../../data/bibliothek/werke';
+export function getStaticPaths() {
+  return werke.map((werk) => ({ params: { werk: werk.slug }, props: { werk } }));
+}
+const { werk } = Astro.props;
+---
+<Lesefassung lang="en" werk={werk} />

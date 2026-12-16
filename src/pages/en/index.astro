@@ -3,6 +3,7 @@ export const prerender = false;
 import Kopf from '../../components/Kopf.astro';
 import Fuss from '../../components/Fuss.astro';
 import Intro from '../../components/Intro.astro';
+import BibliothekEintraege from '../../components/BibliothekEintraege.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -60,8 +61,9 @@ import Intro from '../../components/Intro.astro';
       </div>
     </div>
 
-    <h2 class="x-h">Reading Room</h2>
-    <p>Writings by others that I consider exceptional, in the public domain to read and download. First up, two texts by Nikola Tesla. <a href="/en/reading-room/">Enter the Reading Room</a></p>
+    <h2 class="x-h">Library</h2>
+    <p>Writings by others that I consider exceptional, in the public domain to read and download.</p>
+    <BibliothekEintraege lang="en" />
 
     <h2 class="x-h">Contact</h2>
     <p>Questions and feedback on the study are welcome by email: <a href="mailto:HenrikAsmus@proton.me">HenrikAsmus@proton.me</a></p>

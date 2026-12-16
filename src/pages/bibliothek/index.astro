@@ -1,0 +1,38 @@
+---
+import Kopf from '../../components/Kopf.astro';
+import Fuss from '../../components/Fuss.astro';
+import BibliothekEintraege from '../../components/BibliothekEintraege.astro';
+const site = 'https://loadassumptions.xyz';
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bibliothek | Henrik Asmus</title>
+  <meta name="description" content="Schriften anderer, die ich für außergewöhnlich halte: geistreich, weitsichtig, bis heute lehrreich. Alle gemeinfrei, online zu lesen und herunterzuladen, ohne Werbung." />
+  <link rel="canonical" href={`${site}/bibliothek/`} />
+  <link rel="alternate" hreflang="de" href={`${site}/bibliothek/`} />
+  <link rel="alternate" hreflang="en" href={`${site}/en/library/`} />
+  <link rel="alternate" hreflang="x-default" href={`${site}/bibliothek/`} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles/v2000.css" />
+</head>
+<body class="x">
+<div class="x-blatt">
+  <Kopf lang="de" canonicalDE="/bibliothek/" canonicalEN="/en/library/" aktiv="bibliothek" />
+
+  <main class="x-inhalt">
+    <p class="x-klein" style="margin-bottom:14px"><a href="/">Startseite</a> &gt; Bibliothek</p>
+    <h1 style="margin:0 0 10px;font-size:26px;line-height:1.2">Bibliothek</h1>
+    <p>Schriften anderer, die ich für außergewöhnlich halte: geistreich, weitsichtig, bis heute lehrreich. Alle gemeinfrei, online zu lesen und herunterzuladen, ohne Werbung.</p>
+
+    <h2 class="x-h">Nikola Tesla</h2>
+    <BibliothekEintraege lang="de" />
+  </main>
+
+  <Fuss lang="de" />
+</div>
+</body>
+</html>

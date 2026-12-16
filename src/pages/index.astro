@@ -3,6 +3,7 @@ export const prerender = false;
 import Kopf from '../components/Kopf.astro';
 import Fuss from '../components/Fuss.astro';
 import Intro from '../components/Intro.astro';
+import BibliothekEintraege from '../components/BibliothekEintraege.astro';
 ---
 <!doctype html>
 <html lang="de">
@@ -63,8 +64,9 @@ import Intro from '../components/Intro.astro';
       </div>
     </div>
 
-    <h2 class="x-h">Lesesaal</h2>
-    <p>Schriften anderer, die ich für außergewöhnlich halte, gemeinfrei zum Lesen und Herunterladen. Zuerst zwei Texte von Nikola Tesla. <a href="/lesesaal/">Zum Lesesaal</a></p>
+    <h2 class="x-h">Bibliothek</h2>
+    <p>Schriften anderer, die ich für außergewöhnlich halte, gemeinfrei zum Lesen und Herunterladen.</p>
+    <BibliothekEintraege lang="de" />
 
     <h2 class="x-h">Kontakt</h2>
     <p>Anfragen und Rückmeldungen zur Arbeit gerne per E-Mail: <a href="mailto:HenrikAsmus@proton.me">HenrikAsmus@proton.me</a></p>

@@ -1,0 +1,92 @@
+---
+import Kopf from './Kopf.astro';
+import Fuss from './Fuss.astro';
+import { inline, type Werk } from '../data/bibliothek/werke';
+interface Props { lang: 'de' | 'en'; werk: Werk }
+const { lang, werk } = Astro.props;
+const de = lang === 'de';
+const site = 'https://loadassumptions.xyz';
+const pfadDE = `/bibliothek/${werk.slug}/`;
+const pfadEN = `/en/library/${werk.slug}/`;
+const hier = de ? pfadDE : pfadEN;
+const bild = (src: string) => `/bibliothek/${werk.slug}/${src}`;
+const titel = `${werk.titel} | ${werk.autor}`;
+const bloecke = werk.bloecke[lang];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titel}</title>
+  <meta name="description" content={werk.kurz[lang]} />
+  <link rel="canonical" href={`${site}${hier}`} />
+  <link rel="alternate" hreflang="de" href={`${site}${pfadDE}`} />
+  <link rel="alternate" hreflang="en" href={`${site}${pfadEN}`} />
+  <link rel="alternate" hreflang="x-default" href={`${site}${pfadEN}`} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles/v2000.css" />
+</head>
+<body class="x">
+<div class="x-blatt">
+  <Kopf lang={lang} canonicalDE={pfadDE} canonicalEN={pfadEN} aktiv="bibliothek" />
+
+  <main class="x-inhalt">
+    <p class="x-klein" style="margin-bottom:14px">
+      <a href={de ? '/' : '/en/'}>{de ? 'Startseite' : 'Home'}</a> &gt; <a href={de ? '/bibliothek/' : '/en/library/'}>{de ? 'Bibliothek' : 'Library'}</a> &gt; {werk.titel}
+    </p>
+
+    <div class="x-zweispaltig">
+      <div>
+        <h1 style="margin:0 0 4px;font-size:26px;line-height:1.2">{werk.titel}</h1>
+        {werk.untertitel && <p style="font-size:18px;color:#444;margin-bottom:10px">{werk.untertitel}</p>}
+        <p class="x-zitat" set:html={werk.zitat[lang]} />
+        {de && (
+          <p class="x-klein">Deutsche Übersetzung des gemeinfreien englischen Originals, für diese Seite angefertigt und nicht amtlich. Abbildungen aus dem Original, ihre Beschriftungen übersetzt. <a href={pfadEN}>Englisches Original lesen</a></p>
+        )}
+        {!de && (
+          <p class="x-klein">Original English text, in the public domain. <a href={pfadDE}>A German translation is also available.</a></p>
+        )}
+      </div>
+      <div class="x-kasten">
+        <div class="x-kasten-kopf">{de ? 'Lesen und Herunterladen' : 'Read and download'}</div>
+        <ul>
+          <li>{de ? <a href={pfadEN}>Englisches Original</a> : <a href={pfadDE}>Deutsche Übersetzung</a>}</li>
+          <li><a href={werk.pdf}>{werk.pdfLabel[lang]}</a></li>
+          <li><a href={de ? '/bibliothek/' : '/en/library/'}>{de ? 'Zur Bibliothek' : 'Back to the Library'}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <article class="x-lesen">
+      {werk.vorspann && <p class="x-lesen-vorspann">{werk.vorspann[lang]}</p>}
+      {bloecke.map((b) => {
+        if (b.t === 'h') return <h2 set:html={inline(b.x)} />;
+        if (b.t === 'p') return <p set:html={inline(b.x)} />;
+        if (b.t === 'note') return <p class="x-lesen-notiz" set:html={inline(b.x)} />;
+        if (b.t === 'sep') return <hr />;
+        if (b.t === 'poem') return <blockquote class="x-lesen-gedicht">{b.x.map((z) => <span>{z}<br /></span>)}</blockquote>;
+        if (b.t === 'fig') return (
+          <figure>
+            <a href={bild(b.src)}><img src={bild(b.src)} alt={b.cap || b.label} loading="lazy" /></a>
+            {(b.label || b.cap || b.note) && (
+              <figcaption>
+                {b.label && <b>{b.label} </b>}<span set:html={inline(b.cap)} />
+                {b.note && <span class="x-lesen-fignote" set:html={inline(b.note)} />}
+              </figcaption>
+            )}
+          </figure>
+        );
+      })}
+    </article>
+
+    <div class="x-links" style="margin-top:28px">
+      [<a href={de ? '/bibliothek/' : '/en/library/'}>{de ? 'Zur Bibliothek' : 'Back to the Library'}</a>]<span></span>[<a href={de ? pfadEN : pfadDE}>{de ? 'Englisches Original' : 'German translation'}</a>]<span></span>[<a href={werk.pdf}>{werk.pdfLabel[lang]}</a>]
+    </div>
+  </main>
+
+  <Fuss lang={lang} />
+</div>
+</body>
+</html>
